@@ -1,0 +1,9 @@
+id,status,candidate_view,recruiter_view,pending,last_note
+S1,HIRED,Hired,Closed-hired,,offer accepted
+S2,REJECTED,Not selected,Closed-rejected,,screening_score < 60
+S3,REJECTED,Not selected,Closed-rejected,,interview_score < 70
+S4,REJECTED,Not selected,Closed-rejected,,invalid name/email
+S5,SHORTLISTED,Under review,Awaiting interview,interview_score,score>=60
+S6,OFFER,Offer received,Offer pending response,offer_accepted,score>=70
+S7,WITHDRAWN,Withdrawn,Closed-withdrawn,,offer declined
+S8,SCREENING,Under review,Screening queue,screening_score,profile valid

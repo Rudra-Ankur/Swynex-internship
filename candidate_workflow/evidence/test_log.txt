@@ -1,0 +1,20 @@
+test_alias_normalisation (__main__.T.test_alias_normalisation) ... ok
+test_bad_email_rejected (__main__.T.test_bad_email_rejected) ... ok
+test_candidate_cannot_shortlist (__main__.T.test_candidate_cannot_shortlist) ... ok
+test_guard_blocks_shortlist (__main__.T.test_guard_blocks_shortlist) ... ok
+test_happy_path (__main__.T.test_happy_path) ... ok
+test_idempotent_rerun (__main__.T.test_idempotent_rerun) ... ok
+test_illegal_skip (__main__.T.test_illegal_skip) ... ok
+test_low_interview_rejected (__main__.T.test_low_interview_rejected) ... ok
+test_low_screening_rejected (__main__.T.test_low_screening_rejected) ... ok
+test_offer_declined_is_withdrawn (__main__.T.test_offer_declined_is_withdrawn) ... ok
+test_pending_when_data_missing (__main__.T.test_pending_when_data_missing) ... ok
+test_reason_required (__main__.T.test_reason_required) ... ok
+test_recruiter_cannot_hire (__main__.T.test_recruiter_cannot_hire) ... ok
+test_recruiter_cannot_withdraw_for_candidate (__main__.T.test_recruiter_cannot_withdraw_for_candidate) ... ok
+test_terminal_is_final (__main__.T.test_terminal_is_final) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.002s
+
+OK

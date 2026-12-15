@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Recruitment portal (simulated) - data schema",
+  "definitions": {
+    "candidate": {
+      "type": "object", "required": ["candidate_id", "full_name", "email"],
+      "properties": {
+        "candidate_id": {"type": "string"},
+        "full_name": {"type": "string", "minLength": 1},
+        "email": {"type": "string"},
+        "screening_score": {"type": "number", "minimum": 0, "maximum": 100},
+        "interview_score": {"type": "number", "minimum": 0, "maximum": 100},
+        "offer_accepted": {"type": "boolean"}
+      }
+    },
+    "audit_event": {
+      "type": "object", "required": ["ts", "id", "from", "to", "actor", "note"],
+      "properties": {
+        "ts": {"type": "string"}, "id": {"type": "string"},
+        "from": {"type": ["string", "null"]},
+        "to": {"enum": ["APPLIED","SCREENING","SHORTLISTED","INTERVIEW","OFFER","HIRED","REJECTED","WITHDRAWN"]},
+        "actor": {"enum": ["candidate", "recruiter"]}, "note": {"type": "string"}
+      }
+    },
+    "result_row": {
+      "type": "object", "required": ["id", "status", "candidate_view", "recruiter_view"],
+      "properties": {"id": {"type": "string"}, "status": {"type": "string"}, "candidate_view": {"type": "string"},
+                     "recruiter_view": {"type": "string"}, "pending": {"type": "string"}, "last_note": {"type": "string"}}
+    }
+  }
+}

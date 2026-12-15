@@ -1,0 +1,148 @@
+{
+  "states": [
+    "APPLIED",
+    "SCREENING",
+    "SHORTLISTED",
+    "INTERVIEW",
+    "OFFER",
+    "HIRED",
+    "REJECTED",
+    "WITHDRAWN"
+  ],
+  "terminal": [
+    "HIRED",
+    "REJECTED",
+    "WITHDRAWN"
+  ],
+  "transitions": [
+    {
+      "from": "APPLIED",
+      "to": "SCREENING",
+      "actors": [
+        "recruiter"
+      ]
+    },
+    {
+      "from": "SCREENING",
+      "to": "SHORTLISTED",
+      "actors": [
+        "recruiter"
+      ]
+    },
+    {
+      "from": "SHORTLISTED",
+      "to": "INTERVIEW",
+      "actors": [
+        "recruiter"
+      ]
+    },
+    {
+      "from": "INTERVIEW",
+      "to": "OFFER",
+      "actors": [
+        "recruiter"
+      ]
+    },
+    {
+      "from": "OFFER",
+      "to": "HIRED",
+      "actors": [
+        "candidate"
+      ]
+    },
+    {
+      "from": "APPLIED",
+      "to": "REJECTED",
+      "actors": [
+        "recruiter"
+      ]
+    },
+    {
+      "from": "APPLIED",
+      "to": "WITHDRAWN",
+      "actors": [
+        "candidate"
+      ]
+    },
+    {
+      "from": "SCREENING",
+      "to": "REJECTED",
+      "actors": [
+        "recruiter"
+      ]
+    },
+    {
+      "from": "SCREENING",
+      "to": "WITHDRAWN",
+      "actors": [
+        "candidate"
+      ]
+    },
+    {
+      "from": "SHORTLISTED",
+      "to": "REJECTED",
+      "actors": [
+        "recruiter"
+      ]
+    },
+    {
+      "from": "SHORTLISTED",
+      "to": "WITHDRAWN",
+      "actors": [
+        "candidate"
+      ]
+    },
+    {
+      "from": "INTERVIEW",
+      "to": "REJECTED",
+      "actors": [
+        "recruiter"
+      ]
+    },
+    {
+      "from": "INTERVIEW",
+      "to": "WITHDRAWN",
+      "actors": [
+        "candidate"
+      ]
+    },
+    {
+      "from": "OFFER",
+      "to": "REJECTED",
+      "actors": [
+        "recruiter"
+      ]
+    },
+    {
+      "from": "OFFER",
+      "to": "WITHDRAWN",
+      "actors": [
+        "candidate"
+      ]
+    }
+  ],
+  "candidate_view": {
+    "APPLIED": "Submitted",
+    "SCREENING": "Under review",
+    "SHORTLISTED": "Under review",
+    "INTERVIEW": "Interview stage",
+    "OFFER": "Offer received",
+    "HIRED": "Hired",
+    "REJECTED": "Not selected",
+    "WITHDRAWN": "Withdrawn"
+  },
+  "recruiter_view": {
+    "APPLIED": "New",
+    "SCREENING": "Screening queue",
+    "SHORTLISTED": "Awaiting interview",
+    "INTERVIEW": "Feedback due",
+    "OFFER": "Offer pending response",
+    "HIRED": "Closed-hired",
+    "REJECTED": "Closed-rejected",
+    "WITHDRAWN": "Closed-withdrawn"
+  },
+  "thresholds": {
+    "screening_min": 60,
+    "interview_min": 70
+  }
+}

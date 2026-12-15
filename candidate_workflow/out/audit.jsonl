@@ -1,0 +1,32 @@
+{"ts": "2026-12-15T04:12:59+00:00", "id": "S1", "from": null, "to": "APPLIED", "actor": "candidate", "note": "application submitted"}
+{"ts": "2026-12-15T04:12:59+00:00", "id": "S1", "from": "APPLIED", "to": "SCREENING", "actor": "recruiter", "note": "profile valid"}
+{"ts": "2026-12-15T04:12:59+00:00", "id": "S1", "from": "SCREENING", "to": "SHORTLISTED", "actor": "recruiter", "note": "score>=60"}
+{"ts": "2026-12-15T04:12:59+00:00", "id": "S1", "from": "SHORTLISTED", "to": "INTERVIEW", "actor": "recruiter", "note": "interview done"}
+{"ts": "2026-12-15T04:12:59+00:00", "id": "S1", "from": "INTERVIEW", "to": "OFFER", "actor": "recruiter", "note": "score>=70"}
+{"ts": "2026-12-15T04:12:59+00:00", "id": "S1", "from": "OFFER", "to": "HIRED", "actor": "candidate", "note": "offer accepted"}
+{"ts": "2026-12-15T04:12:59+00:00", "id": "S2", "from": null, "to": "APPLIED", "actor": "candidate", "note": "application submitted"}
+{"ts": "2026-12-15T04:12:59+00:00", "id": "S2", "from": "APPLIED", "to": "SCREENING", "actor": "recruiter", "note": "profile valid"}
+{"ts": "2026-12-15T04:12:59+00:00", "id": "S2", "from": "SCREENING", "to": "REJECTED", "actor": "recruiter", "note": "screening_score < 60"}
+{"ts": "2026-12-15T04:12:59+00:00", "id": "S3", "from": null, "to": "APPLIED", "actor": "candidate", "note": "application submitted"}
+{"ts": "2026-12-15T04:12:59+00:00", "id": "S3", "from": "APPLIED", "to": "SCREENING", "actor": "recruiter", "note": "profile valid"}
+{"ts": "2026-12-15T04:12:59+00:00", "id": "S3", "from": "SCREENING", "to": "SHORTLISTED", "actor": "recruiter", "note": "score>=60"}
+{"ts": "2026-12-15T04:12:59+00:00", "id": "S3", "from": "SHORTLISTED", "to": "INTERVIEW", "actor": "recruiter", "note": "interview done"}
+{"ts": "2026-12-15T04:12:59+00:00", "id": "S3", "from": "INTERVIEW", "to": "REJECTED", "actor": "recruiter", "note": "interview_score < 70"}
+{"ts": "2026-12-15T04:12:59+00:00", "id": "S4", "from": null, "to": "APPLIED", "actor": "candidate", "note": "application submitted"}
+{"ts": "2026-12-15T04:12:59+00:00", "id": "S4", "from": "APPLIED", "to": "REJECTED", "actor": "recruiter", "note": "invalid name/email"}
+{"ts": "2026-12-15T04:12:59+00:00", "id": "S5", "from": null, "to": "APPLIED", "actor": "candidate", "note": "application submitted"}
+{"ts": "2026-12-15T04:12:59+00:00", "id": "S5", "from": "APPLIED", "to": "SCREENING", "actor": "recruiter", "note": "profile valid"}
+{"ts": "2026-12-15T04:12:59+00:00", "id": "S5", "from": "SCREENING", "to": "SHORTLISTED", "actor": "recruiter", "note": "score>=60"}
+{"ts": "2026-12-15T04:12:59+00:00", "id": "S6", "from": null, "to": "APPLIED", "actor": "candidate", "note": "application submitted"}
+{"ts": "2026-12-15T04:12:59+00:00", "id": "S6", "from": "APPLIED", "to": "SCREENING", "actor": "recruiter", "note": "profile valid"}
+{"ts": "2026-12-15T04:12:59+00:00", "id": "S6", "from": "SCREENING", "to": "SHORTLISTED", "actor": "recruiter", "note": "score>=60"}
+{"ts": "2026-12-15T04:12:59+00:00", "id": "S6", "from": "SHORTLISTED", "to": "INTERVIEW", "actor": "recruiter", "note": "interview done"}
+{"ts": "2026-12-15T04:12:59+00:00", "id": "S6", "from": "INTERVIEW", "to": "OFFER", "actor": "recruiter", "note": "score>=70"}
+{"ts": "2026-12-15T04:12:59+00:00", "id": "S7", "from": null, "to": "APPLIED", "actor": "candidate", "note": "application submitted"}
+{"ts": "2026-12-15T04:12:59+00:00", "id": "S7", "from": "APPLIED", "to": "SCREENING", "actor": "recruiter", "note": "profile valid"}
+{"ts": "2026-12-15T04:12:59+00:00", "id": "S7", "from": "SCREENING", "to": "SHORTLISTED", "actor": "recruiter", "note": "score>=60"}
+{"ts": "2026-12-15T04:12:59+00:00", "id": "S7", "from": "SHORTLISTED", "to": "INTERVIEW", "actor": "recruiter", "note": "interview done"}
+{"ts": "2026-12-15T04:12:59+00:00", "id": "S7", "from": "INTERVIEW", "to": "OFFER", "actor": "recruiter", "note": "score>=70"}
+{"ts": "2026-12-15T04:12:59+00:00", "id": "S7", "from": "OFFER", "to": "WITHDRAWN", "actor": "candidate", "note": "offer declined"}
+{"ts": "2026-12-15T04:12:59+00:00", "id": "S8", "from": null, "to": "APPLIED", "actor": "candidate", "note": "application submitted"}
+{"ts": "2026-12-15T04:12:59+00:00", "id": "S8", "from": "APPLIED", "to": "SCREENING", "actor": "recruiter", "note": "profile valid"}

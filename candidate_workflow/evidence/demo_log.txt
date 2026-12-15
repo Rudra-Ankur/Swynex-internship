@@ -1,0 +1,12 @@
+INPUT: data/sample_input.json  ->  OUTPUT: out/results.csv, out/audit.jsonl
+ID    STATUS       PENDING           PATH
+S1    HIRED        -                 APPLIED > SCREENING > SHORTLISTED > INTERVIEW > OFFER > HIRED
+S2    REJECTED     -                 APPLIED > SCREENING > REJECTED
+S3    REJECTED     -                 APPLIED > SCREENING > SHORTLISTED > INTERVIEW > REJECTED
+S4    REJECTED     -                 APPLIED > REJECTED
+S5    SHORTLISTED  interview_score   APPLIED > SCREENING > SHORTLISTED
+S6    OFFER        offer_accepted    APPLIED > SCREENING > SHORTLISTED > INTERVIEW > OFFER
+S7    WITHDRAWN    -                 APPLIED > SCREENING > SHORTLISTED > INTERVIEW > OFFER > WITHDRAWN
+S8    SCREENING    screening_score   APPLIED > SCREENING
+
+VALIDATION vs data/expected_results.csv: 8/8 match

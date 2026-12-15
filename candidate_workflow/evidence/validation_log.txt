@@ -1,0 +1,22 @@
+V1  PASS    expected='HIRED' observed='HIRED'
+        evidence: APPLIED>SCREENING>SHORTLISTED>INTERVIEW>OFFER>HIRED
+V2  PASS    expected='REJECTED' observed='REJECTED'
+        evidence: APPLIED>SCREENING>REJECTED; reason=screening_score < 60
+V3  PASS    expected='PermissionDenied' observed='PermissionDenied'
+        evidence: V: candidate may not do SCREENING->SHORTLISTED (allowed: ['recruiter'])
+V4  PASS    expected='PermissionDenied' observed='PermissionDenied'
+        evidence: V: recruiter may not do OFFER->HIRED (allowed: ['candidate'])
+V5  PASS    expected='IllegalTransition' observed='IllegalTransition'
+        evidence: V: illegal APPLIED->OFFER
+V6  PASS    expected='IllegalTransition' observed='IllegalTransition'
+        evidence: V: illegal REJECTED->SCREENING
+V7  PASS    expected='SHORTLISTED/interview_score' observed='SHORTLISTED/interview_score'
+        evidence: APPLIED>SCREENING>SHORTLISTED
+V8  PASS    expected='WITHDRAWN/candidate' observed='WITHDRAWN/candidate'
+        evidence: APPLIED>SCREENING>SHORTLISTED>WITHDRAWN
+V9  PASS    expected='WITHDRAWN' observed='WITHDRAWN'
+        evidence: APPLIED>SCREENING>SHORTLISTED>INTERVIEW>OFFER>WITHDRAWN; offer declined
+V10 PASS    expected='VALID' observed='VALID'
+        evidence: 8 input records, 32 audit events validated
+V11 PASS    expected='8/8 match' observed='8/8 match'
+        evidence: data/sample_input.json vs data/expected_results.csv; mismatches=none

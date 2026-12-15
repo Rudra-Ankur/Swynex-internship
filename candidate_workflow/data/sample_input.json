@@ -1,0 +1,11 @@
+{"_meta": {"synthetic": true, "note": "SYNTHETIC test data. No real people. Emails use example.com."},
+ "candidates": [
+  {"candidate_id": "S1", "full_name": "Asha Synthetic",  "email": "s1@example.com", "screening_score": 82, "interview_score": 88, "offer_accepted": true},
+  {"candidate_id": "S2", "full_name": "Ben Synthetic",   "email": "s2@example.com", "screening_score": 45},
+  {"candidate_id": "S3", "full_name": "Chen Synthetic",  "email": "s3@example.com", "screening_score": 75, "interview_score": 55},
+  {"candidate_id": "S4", "full_name": "Dia Synthetic",   "email": "not-an-email",   "screening_score": 90},
+  {"candidate_id": "S5", "full_name": "Eli Synthetic",   "email": "s5@example.com", "screening_score": 70},
+  {"candidate_id": "S6", "full_name": "Fay Synthetic",   "email": "s6@example.com", "screening_score": 95, "interview_score": 91},
+  {"candidate_id": "S7", "full_name": "Gus Synthetic",   "email": "s7@example.com", "screening_score": 88, "interview_score": 80, "offer_accepted": false},
+  {"candidate_id": "S8", "full_name": "Hana Synthetic",  "email": "s8@example.com"}
+ ]}
