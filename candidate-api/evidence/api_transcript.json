@@ -1,0 +1,388 @@
+[
+  {
+    "request": "POST /candidates",
+    "body_sent": {
+      "name": "Val Synthetic",
+      "email": "val@example.com",
+      "screening_score": 80
+    },
+    "status": 201,
+    "response": {
+      "id": 9,
+      "name": "Val Synthetic",
+      "email": "val@example.com",
+      "status": "APPLIED",
+      "source": "api",
+      "created_at": "2026-12-16T17:34:18+00:00",
+      "screening_score": 80.0,
+      "interview_score": null
+    }
+  },
+  {
+    "request": "POST /candidates",
+    "body_sent": {
+      "name": "X",
+      "email": "bad"
+    },
+    "status": 422,
+    "response": {
+      "detail": [
+        {
+          "type": "string_pattern_mismatch",
+          "loc": [
+            "body",
+            "email"
+          ],
+          "msg": "String should match pattern '^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$'",
+          "input": "bad",
+          "ctx": {
+            "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "request": "POST /candidates",
+    "body_sent": {
+      "name": "Dup",
+      "email": "VAL@example.com"
+    },
+    "status": 409,
+    "response": {
+      "detail": "a candidate with this email already exists"
+    }
+  },
+  {
+    "request": "GET /candidates",
+    "body_sent": null,
+    "status": 200,
+    "response": {
+      "total": 9,
+      "limit": 50,
+      "offset": 0,
+      "items": [
+        {
+          "id": 1,
+          "source_id": "SYN001",
+          "name": "Asha Synthetic",
+          "email": "asha.syn@example.com",
+          "screening_score": 82.0,
+          "interview_score": null,
+          "status": "APPLIED",
+          "source": "synthetic-sample.csv",
+          "created_at": "2026-12-16T17:34:18+00:00"
+        },
+        {
+          "id": 2,
+          "source_id": "SYN002",
+          "name": "Ben Synthetic",
+          "email": "ben.syn@example.com",
+          "screening_score": 45.0,
+          "interview_score": null,
+          "status": "APPLIED",
+          "source": "synthetic-sample.csv",
+          "created_at": "2026-12-16T17:34:18+00:00"
+        },
+        {
+          "id": 3,
+          "source_id": "SYN003",
+          "name": "Chen Synthetic",
+          "email": "chen.syn@example.com",
+          "screening_score": 75.0,
+          "interview_score": null,
+          "status": "SCREENING",
+          "source": "synthetic-sample.csv",
+          "created_at": "2026-12-16T17:34:18+00:00"
+        },
+        {
+          "id": 4,
+          "source_id": "SYN004",
+          "name": "Dia Synthetic",
+          "email": "dia.syn@example.com",
+          "screening_score": 90.0,
+          "interview_score": null,
+          "status": "SCREENING",
+          "source": "synthetic-sample.csv",
+          "created_at": "2026-12-16T17:34:18+00:00"
+        },
+        {
+          "id": 5,
+          "source_id": "SYN005",
+          "name": "Eli Synthetic",
+          "email": "eli.syn@example.com",
+          "screening_score": 70.0,
+          "interview_score": null,
+          "status": "SHORTLISTED",
+          "source": "synthetic-sample.csv",
+          "created_at": "2026-12-16T17:34:18+00:00"
+        },
+        {
+          "id": 6,
+          "source_id": "SYN006",
+          "name": "Fay Synthetic",
+          "email": "fay.syn@example.com",
+          "screening_score": 95.0,
+          "interview_score": null,
+          "status": "INTERVIEW",
+          "source": "synthetic-sample.csv",
+          "created_at": "2026-12-16T17:34:18+00:00"
+        },
+        {
+          "id": 7,
+          "source_id": "SYN007",
+          "name": "Gus Synthetic",
+          "email": "gus.syn@example.com",
+          "screening_score": 30.0,
+          "interview_score": null,
+          "status": "REJECTED",
+          "source": "synthetic-sample.csv",
+          "created_at": "2026-12-16T17:34:18+00:00"
+        },
+        {
+          "id": 8,
+          "source_id": "SYN008",
+          "name": "Hana Synthetic",
+          "email": "hana.syn@example.com",
+          "screening_score": null,
+          "interview_score": null,
+          "status": "APPLIED",
+          "source": "synthetic-sample.csv",
+          "created_at": "2026-12-16T17:34:18+00:00"
+        },
+        {
+          "id": 9,
+          "source_id": null,
+          "name": "Val Synthetic",
+          "email": "val@example.com",
+          "screening_score": 80.0,
+          "interview_score": null,
+          "status": "APPLIED",
+          "source": "api",
+          "created_at": "2026-12-16T17:34:18+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "request": "GET /candidates",
+    "body_sent": {
+      "status": "APPLIED"
+    },
+    "status": 200,
+    "response": {
+      "total": 4,
+      "limit": 50,
+      "offset": 0,
+      "items": [
+        {
+          "id": 1,
+          "source_id": "SYN001",
+          "name": "Asha Synthetic",
+          "email": "asha.syn@example.com",
+          "screening_score": 82.0,
+          "interview_score": null,
+          "status": "APPLIED",
+          "source": "synthetic-sample.csv",
+          "created_at": "2026-12-16T17:34:18+00:00"
+        },
+        {
+          "id": 2,
+          "source_id": "SYN002",
+          "name": "Ben Synthetic",
+          "email": "ben.syn@example.com",
+          "screening_score": 45.0,
+          "interview_score": null,
+          "status": "APPLIED",
+          "source": "synthetic-sample.csv",
+          "created_at": "2026-12-16T17:34:18+00:00"
+        },
+        {
+          "id": 8,
+          "source_id": "SYN008",
+          "name": "Hana Synthetic",
+          "email": "hana.syn@example.com",
+          "screening_score": null,
+          "interview_score": null,
+          "status": "APPLIED",
+          "source": "synthetic-sample.csv",
+          "created_at": "2026-12-16T17:34:18+00:00"
+        },
+        {
+          "id": 9,
+          "source_id": null,
+          "name": "Val Synthetic",
+          "email": "val@example.com",
+          "screening_score": 80.0,
+          "interview_score": null,
+          "status": "APPLIED",
+          "source": "api",
+          "created_at": "2026-12-16T17:34:18+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "request": "GET /candidates/9/status",
+    "body_sent": null,
+    "status": 200,
+    "response": {
+      "id": 9,
+      "status": "APPLIED",
+      "candidate_view": "Submitted",
+      "recruiter_view": "New",
+      "allowed_next": {
+        "recruiter": [
+          "SCREENING",
+          "REJECTED"
+        ],
+        "candidate": [
+          "WITHDRAWN"
+        ]
+      },
+      "history": [
+        {
+          "from_status": null,
+          "to_status": "APPLIED",
+          "actor": "system",
+          "note": "created from api",
+          "ts": "2026-12-16T17:34:18+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "request": "GET /candidates/9999/status",
+    "body_sent": null,
+    "status": 404,
+    "response": {
+      "detail": "candidate 9999 not found"
+    }
+  },
+  {
+    "request": "PATCH /candidates/9/status",
+    "body_sent": {
+      "to": "SCREENING"
+    },
+    "status": 200,
+    "response": {
+      "id": 9,
+      "status": "SCREENING",
+      "candidate_view": "Under review",
+      "recruiter_view": "Screening queue",
+      "allowed_next": {
+        "recruiter": [
+          "SHORTLISTED",
+          "REJECTED"
+        ],
+        "candidate": [
+          "WITHDRAWN"
+        ]
+      },
+      "history": [
+        {
+          "from_status": null,
+          "to_status": "APPLIED",
+          "actor": "system",
+          "note": "created from api",
+          "ts": "2026-12-16T17:34:18+00:00"
+        },
+        {
+          "from_status": "APPLIED",
+          "to_status": "SCREENING",
+          "actor": "recruiter",
+          "note": "",
+          "ts": "2026-12-16T17:34:18+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "request": "PATCH /candidates/9/status",
+    "body_sent": {
+      "to": "OFFER"
+    },
+    "status": 409,
+    "response": {
+      "detail": "illegal SCREENING->OFFER"
+    }
+  },
+  {
+    "request": "PATCH /candidates/9/status",
+    "body_sent": {
+      "to": "SHORTLISTED",
+      "actor": "candidate"
+    },
+    "status": 403,
+    "response": {
+      "detail": "candidate may not do SCREENING->SHORTLISTED (allowed: ['recruiter'])"
+    }
+  },
+  {
+    "request": "POST /candidates",
+    "body_sent": {
+      "name": "Low Synthetic",
+      "email": "low@example.com",
+      "screening_score": 40
+    },
+    "status": 201,
+    "response": {
+      "id": 10,
+      "name": "Low Synthetic",
+      "email": "low@example.com",
+      "status": "APPLIED",
+      "source": "api",
+      "created_at": "2026-12-16T17:34:18+00:00",
+      "screening_score": 40.0,
+      "interview_score": null
+    }
+  },
+  {
+    "request": "PATCH /candidates/10/status",
+    "body_sent": {
+      "to": "SCREENING"
+    },
+    "status": 200,
+    "response": {
+      "id": 10,
+      "status": "SCREENING",
+      "candidate_view": "Under review",
+      "recruiter_view": "Screening queue",
+      "allowed_next": {
+        "recruiter": [
+          "SHORTLISTED",
+          "REJECTED"
+        ],
+        "candidate": [
+          "WITHDRAWN"
+        ]
+      },
+      "history": [
+        {
+          "from_status": null,
+          "to_status": "APPLIED",
+          "actor": "system",
+          "note": "created from api",
+          "ts": "2026-12-16T17:34:18+00:00"
+        },
+        {
+          "from_status": "APPLIED",
+          "to_status": "SCREENING",
+          "actor": "recruiter",
+          "note": "",
+          "ts": "2026-12-16T17:34:18+00:00"
+        }
+      ]
+    }
+  },
+  {
+    "request": "PATCH /candidates/10/status",
+    "body_sent": {
+      "to": "SHORTLISTED"
+    },
+    "status": 422,
+    "response": {
+      "detail": "screening_score < 60"
+    }
+  }
+]
