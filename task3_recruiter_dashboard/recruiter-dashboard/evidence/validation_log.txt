@@ -1,0 +1,11 @@
+A1  PASS  expected='0 mismatches' observed='0 mismatches'
+A2  PASS  expected='all SCREENING' observed='all SCREENING'
+A3  PASS  expected="1 result containing 'asha'" observed="1 result containing 'asha'"
+A4  PASS  expected='total=0' observed='total=0'
+A5  PASS  expected='200 + id 1' observed='200 + id 1'
+A6  PASS  expected='404' observed='404'
+A7  PASS  expected='200, APPLIED -1, SCREENING +1' observed='200, APPLIED -1, SCREENING +1'
+A8  PASS  expected='409' observed='409'
+A9  PASS  expected='200 html + title + synthetic banner' observed='200 html + title + synthetic banner'
+A10 PASS  expected='redirect to /dashboard' observed='redirect to /dashboard'
+A11 PASS  expected='8 loaded, 2 skipped' observed='8 loaded, 2 skipped'
