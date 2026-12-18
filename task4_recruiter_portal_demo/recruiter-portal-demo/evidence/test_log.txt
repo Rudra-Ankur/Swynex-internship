@@ -1,0 +1,57 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/user-data/outputs/recruiter-portal-demo
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.13.0, anyio-4.16.0
+collecting ... collected 44 items
+
+tests/test_api.py::test_create_valid_returns_token_once PASSED           [  2%]
+tests/test_api.py::test_create_invalid_email PASSED                      [  4%]
+tests/test_api.py::test_create_blank_name PASSED                         [  6%]
+tests/test_api.py::test_create_name_too_long PASSED                      [  9%]
+tests/test_api.py::test_create_score_out_of_range PASSED                 [ 11%]
+tests/test_api.py::test_create_duplicate_email PASSED                    [ 13%]
+tests/test_api.py::test_seed_and_list PASSED                             [ 15%]
+tests/test_api.py::test_filter PASSED                                    [ 18%]
+tests/test_api.py::test_pagination PASSED                                [ 20%]
+tests/test_api.py::test_invalid_status_filter PASSED                     [ 22%]
+tests/test_api.py::test_stats PASSED                                     [ 25%]
+tests/test_api.py::test_search PASSED                                    [ 27%]
+tests/test_api.py::test_search_wildcard_literal PASSED                   [ 29%]
+tests/test_api.py::test_search_sql_injection_is_inert PASSED             [ 31%]
+tests/test_api.py::test_get_one_and_404 PASSED                           [ 34%]
+tests/test_api.py::test_malformed_id PASSED                              [ 36%]
+tests/test_api.py::test_status_ok PASSED                                 [ 38%]
+tests/test_api.py::test_status_unknown_recruiter_404 PASSED              [ 40%]
+tests/test_api.py::test_patch_legal_and_history PASSED                   [ 43%]
+tests/test_api.py::test_patch_illegal_skip PASSED                        [ 45%]
+tests/test_api.py::test_patch_recruiter_cannot_hire PASSED               [ 47%]
+tests/test_api.py::test_patch_guard_low_score PASSED                     [ 50%]
+tests/test_api.py::test_reject_needs_reason PASSED                       [ 52%]
+tests/test_api.py::test_terminal_state PASSED                            [ 54%]
+tests/test_api.py::test_anonymous_blocked_everywhere PASSED              [ 56%]
+tests/test_api.py::test_invalid_token_401 PASSED                         [ 59%]
+tests/test_api.py::test_non_bearer_scheme_401 PASSED                     [ 61%]
+tests/test_api.py::test_candidate_token_cannot_use_recruiter_endpoints PASSED [ 63%]
+tests/test_api.py::test_candidate_sees_only_own_status PASSED            [ 65%]
+tests/test_api.py::test_no_enumeration_for_candidates PASSED             [ 68%]
+tests/test_api.py::test_candidate_cannot_touch_other_record PASSED       [ 70%]
+tests/test_api.py::test_candidate_can_withdraw_own PASSED                [ 72%]
+tests/test_api.py::test_candidate_cannot_do_recruiter_moves PASSED       [ 75%]
+tests/test_api.py::test_actor_spoof_in_body_ignored PASSED               [ 77%]
+tests/test_api.py::test_applicant_cannot_set_own_scores PASSED           [ 79%]
+tests/test_api.py::test_tokens_never_leak PASSED                         [ 81%]
+tests/test_api.py::test_security_headers PASSED                          [ 84%]
+tests/test_api.py::test_dashboard_page_has_no_data PASSED                [ 86%]
+tests/test_api.py::test_root_redirects PASSED                            [ 88%]
+tests/test_api.py::test_health_public PASSED                             [ 90%]
+tests/test_api.py::test_short_recruiter_token_refused PASSED             [ 93%]
+tests/test_api.py::test_generated_token_when_unset PASSED                [ 95%]
+tests/test_api.py::test_old_database_is_migrated PASSED                  [ 97%]
+tests/test_api.py::test_loader_report PASSED                             [100%]
+
+../../../../usr/local/lib/python3.12/dist-packages/fastapi/testclient.py:1
+    from starlette.testclient import TestClient as TestClient  # noqa
+

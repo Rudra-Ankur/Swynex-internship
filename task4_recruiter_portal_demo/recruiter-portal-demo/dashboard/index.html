@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recruiter Dashboard (simulated)</title>
+<style>
+  :root { --bg:#f4f6fb; --card:#fff; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --brand:#2563eb; --danger:#dc2626; --ok:#16a34a; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0b1220; --card:#131c2e; --ink:#e5e9f2; --muted:#93a0b8; --line:#243049; --brand:#60a5fa; --danger:#f87171; --ok:#4ade80; } }
+  * { box-sizing:border-box } body { margin:0; font:15px/1.45 system-ui,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink) }
+  .banner { background:#fef3c7; color:#78350f; text-align:center; padding:6px 12px; font-size:13px; font-weight:600 }
+  header, main { max-width:1180px; margin:0 auto; padding:16px 20px }
+  h1 { margin:0; font-size:22px } .sub { color:var(--muted); font-size:13px }
+  .toolbar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 }
+  .chips { display:flex; flex-wrap:wrap; gap:8px }
+  .chip { border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; padding:6px 12px; cursor:pointer; font-size:13px }
+  .chip[aria-pressed="true"] { background:var(--brand); border-color:var(--brand); color:#fff }
+  .chip b { margin-left:6px }
+  input[type=search], input[type=number], input[type=password], textarea { border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:8px; padding:8px 10px; font:inherit }
+  input[type=search] { min-width:240px } .spacer { flex:1 }
+  button.btn { border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:8px; padding:8px 12px; cursor:pointer; font:inherit }
+  button.btn:hover:not(:disabled) { border-color:var(--brand) } button.btn:disabled { opacity:.45; cursor:default }
+  button.primary { background:var(--brand); border-color:var(--brand); color:#fff } button.danger { color:var(--danger); border-color:var(--danger) }
+  .layout { display:grid; grid-template-columns:1fr; gap:16px } @media (min-width:980px) { .layout.open { grid-template-columns:1fr 380px } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden }
+  .scroll { overflow-x:auto }
+  table { width:100%; border-collapse:collapse } th, td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); white-space:nowrap }
+  th { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted) } tr:last-child td { border-bottom:0 }
+  tr.sel td { background:color-mix(in srgb, var(--brand) 10%, transparent) }
+  .badge { display:inline-block; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:600; background:#e2e8f0; color:#1e293b }
+  .s-APPLIED{background:#dbeafe;color:#1e3a8a} .s-SCREENING{background:#ede9fe;color:#4c1d95} .s-SHORTLISTED{background:#cffafe;color:#155e75}
+  .s-INTERVIEW{background:#fef3c7;color:#78350f} .s-OFFER{background:#fce7f3;color:#831843} .s-HIRED{background:#dcfce7;color:#14532d}
+  .s-REJECTED{background:#fee2e2;color:#7f1d1d} .s-WITHDRAWN{background:#e5e7eb;color:#374151}
+  .pager { display:flex; align-items:center; gap:10px; padding:10px 12px; color:var(--muted); font-size:13px }
+  .empty, .loading { padding:28px; text-align:center; color:var(--muted) }
+  .msg { padding:10px 12px; border-radius:8px; margin:10px 16px; font-size:14px } .msg.err { background:#fee2e2; color:#7f1d1d } .msg.ok { background:#dcfce7; color:#14532d }
+  aside { padding:16px } aside h2 { margin:0 0 2px; font-size:18px } aside h3 { margin:16px 0 6px; font-size:13px; text-transform:uppercase; color:var(--muted); letter-spacing:.04em }
+  dl { display:grid; grid-template-columns:auto 1fr; gap:4px 12px; margin:8px 0 } dt { color:var(--muted) } dd { margin:0; word-break:break-word }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px } .row { display:flex; gap:8px } .row label { flex:1; font-size:12px; color:var(--muted) } .row input { width:100% }
+  textarea { width:100%; min-height:56px; margin-top:6px }
+  ol.timeline { list-style:none; margin:0; padding:0 0 0 14px; border-left:2px solid var(--line) } ol.timeline li { margin:0 0 10px; padding-left:10px; font-size:13px } .muted { color:var(--muted) }
+  #auth { padding:14px; margin-bottom:14px } #auth .row { align-items:center } #auth input { flex:1; min-width:200px }
+  [hidden] { display:none !important }
+</style>
+</head>
+<body>
+<div class="banner">SYNTHETIC DATA &mdash; simulated recruitment portal. No real candidates.</div>
+<header>
+  <h1>Recruiter Dashboard</h1>
+  <div class="sub">Filter candidates by status, open a record, review its history and move it through the pipeline.</div>
+</header>
+<main>
+  <section class="card" id="auth" aria-label="Sign in">
+    <div id="signedOut">
+      <div class="row"><input type="password" id="token" placeholder="Recruiter token" aria-label="Recruiter token" autocomplete="off">
+        <button class="btn primary" id="signin" type="button">Sign in</button></div>
+      <div class="muted" style="margin-top:6px;font-size:13px">Use the token printed in the server terminal (or the RECRUITER_TOKEN you set). Candidate data is not loaded until you sign in.</div>
+    </div>
+    <div id="signedIn" class="row" hidden><span>Signed in as <b>recruiter</b></span><span class="spacer"></span><button class="btn" id="signout" type="button">Sign out</button></div>
+    <div id="authMsg" class="msg err" role="alert" hidden></div>
+  </section>
+  <div id="app" hidden>
+  <div class="toolbar">
+    <div class="chips" id="chips" role="group" aria-label="Filter by status"></div>
+  </div>
+  <div class="toolbar">
+    <input type="search" id="q" placeholder="Search name or email" aria-label="Search name or email">
+    <button class="btn" id="clear" type="button">Clear filters</button>
+    <span class="spacer"></span>
+    <button class="btn" id="export" type="button">Export CSV</button>
+  </div>
+  <div class="layout" id="layout">
+    <section class="card" aria-label="Candidates">
+      <div id="listMsg" aria-live="polite"></div>
+      <div class="scroll">
+        <table id="table">
+          <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Screening</th><th>Interview</th><th>Status</th><th>Source</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div id="state" class="loading">Loading&hellip;</div>
+      <div class="pager"><span id="range"></span><span class="spacer"></span>
+        <button class="btn" id="prev" type="button">Previous</button><button class="btn" id="next" type="button">Next</button></div>
+    </section>
+    <section class="card" id="review" hidden aria-label="Recruiter review"><aside id="reviewBody"></aside></section>
+  </div>
+  </div>
+</main>
+<script>
+"use strict";
+const STATES = ["APPLIED","SCREENING","SHORTLISTED","INTERVIEW","OFFER","HIRED","REJECTED","WITHDRAWN"];
+const state = { status: "", q: "", offset: 0, limit: 10, total: 0, items: [], stats: null, selected: null };
+const $ = s => document.querySelector(s);
+
+// Safe DOM builder: text always goes through text nodes (no innerHTML), so candidate data cannot inject markup.
+function h(tag, props = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (v === true) e.setAttribute(k, "");
+    else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  for (const kid of kids.flat()) if (kid != null) e.append(kid);
+  return e;
+}
+const badge = s => h("span", { class: "badge s-" + s }, s);
+const fmt = v => (v === null || v === undefined ? "–" : String(v));
+
+let token = ""; try { token = sessionStorage.getItem("rp_token") || ""; } catch (e) {}
+const headers = () => ({ "Content-Type": "application/json", ...(token ? { Authorization: "Bearer " + token } : {}) });
+async function api(path, opts = {}) {
+  const res = await fetch(path, { headers: headers(), ...opts });
+  let body = null; try { body = await res.json(); } catch (e) {}
+  if (!res.ok) {
+    if (res.status === 401 && token) signOut("Session invalid or expired. Please sign in again.");
+    const d = body && body.detail;
+    const text = Array.isArray(d) ? d.map(x => (x.loc || []).slice(1).join(".") + ": " + x.msg).join("; ") : (d || res.statusText);
+    const err = new Error(text); err.status = res.status; throw err;
+  }
+  return body;
+}
+const qs = o => new URLSearchParams(Object.entries(o).filter(([, v]) => v !== "" && v != null)).toString();
+
+async function loadStats() { state.stats = await api("/stats"); renderChips(); }
+async function loadList() {
+  const data = await api("/candidates?" + qs({ status: state.status, q: state.q, limit: state.limit, offset: state.offset }));
+  state.items = data.items; state.total = data.total; renderTable();
+}
+async function refresh() {
+  try { $("#listMsg").replaceChildren(); await Promise.all([loadStats(), loadList()]); }
+  catch (e) { $("#state").hidden = false; $("#state").className = "empty"; $("#state").textContent = "Could not load data: " + e.message; }
+}
+
+function renderChips() {
+  const by = state.stats.by_status, mk = (label, val, n) =>
+    h("button", { class: "chip", type: "button", "data-status": val, "aria-pressed": String(state.status === val),
+                  onclick: () => { state.status = val; state.offset = 0; refresh(); } }, label, h("b", {}, String(n)));
+  $("#chips").replaceChildren(mk("All", "", state.stats.total), ...STATES.map(s => mk(s, s, by[s])));
+}
+
+function renderTable() {
+  const rows = $("#rows"), st = $("#state");
+  rows.replaceChildren(...state.items.map(c => h("tr", { "data-id": c.id, class: state.selected === c.id ? "sel" : "" },
+    h("td", {}, c.id), h("td", {}, c.name), h("td", {}, c.email), h("td", {}, fmt(c.screening_score)), h("td", {}, fmt(c.interview_score)),
+    h("td", {}, badge(c.status)), h("td", { class: "muted" }, c.source),
+    h("td", {}, h("button", { class: "btn", type: "button", "data-review": c.id, onclick: () => openReview(c.id) }, "Review")))));
+  st.hidden = state.items.length > 0; st.className = "empty";
+  st.textContent = "No candidates match the current filters.";
+  const from = state.total ? state.offset + 1 : 0, to = state.offset + state.items.length;
+  $("#range").textContent = `Showing ${from}–${to} of ${state.total}`;
+  $("#prev").disabled = state.offset === 0; $("#next").disabled = to >= state.total;
+}
+
+async function openReview(id) {
+  state.selected = id; $("#layout").classList.add("open"); $("#review").hidden = false; renderTable();
+  try {
+    const [c, s] = await Promise.all([api(`/candidates/${id}`), api(`/candidates/${id}/status`)]);
+    renderReview(c, s);
+  } catch (e) { $("#reviewBody").replaceChildren(h("div", { class: "msg err" }, "Could not load candidate: " + e.message)); }
+}
+function closeReview() { state.selected = null; $("#review").hidden = true; $("#layout").classList.remove("open"); renderTable(); }
+
+function renderReview(c, s, message) {
+  const next = s.allowed_next.recruiter, scr = h("input", { type: "number", id: "scr", min: 0, max: 100, step: "any", value: c.screening_score ?? "" }),
+    intv = h("input", { type: "number", id: "int", min: 0, max: 100, step: "any", value: c.interview_score ?? "" }),
+    reason = h("textarea", { id: "reason", placeholder: "Reason (required to reject)" }), out = h("div", { id: "actMsg", "aria-live": "polite" });
+  if (message) out.append(h("div", { class: "msg ok" }, message));
+  const act = async to => {
+    out.replaceChildren();
+    if (to === "REJECTED" && !reason.value.trim()) { out.append(h("div", { class: "msg err" }, "A reason is required to reject a candidate.")); return; }
+    const body = { to, reason: reason.value.trim() };
+    if (scr.value !== "") body.screening_score = Number(scr.value);
+    if (intv.value !== "") body.interview_score = Number(intv.value);
+    try {
+      const res = await api(`/candidates/${c.id}/status`, { method: "PATCH", body: JSON.stringify(body) });
+      await refresh(); const fresh = await api(`/candidates/${c.id}`);
+      renderReview(fresh, res, `Moved to ${to}.`);
+    } catch (e) { out.append(h("div", { class: "msg err" }, `Not allowed (${e.status}): ${e.message}`)); }
+  };
+  const btns = next.length ? next.map(t => h("button", { class: "btn " + (t === "REJECTED" ? "danger" : "primary"), type: "button", "data-move": t, onclick: () => act(t) }, (t === "REJECTED" ? "Reject" : "Move to " + t)))
+                           : [h("span", { class: "muted" }, "No further recruiter actions (closed).")];
+  const candOnly = s.allowed_next.candidate.length ? h("div", { class: "muted" }, "Candidate-only actions: " + s.allowed_next.candidate.join(", ")) : null;
+  $("#reviewBody").replaceChildren(
+    h("div", { class: "row" }, h("div", {}, h("h2", { id: "rvName" }, c.name), h("div", { class: "muted", id: "rvEmail" }, c.email)), h("span", { class: "spacer" }), h("button", { class: "btn", type: "button", id: "close", onclick: closeReview }, "Close")),
+    h("dl", {}, h("dt", {}, "Status"), h("dd", { id: "rvStatus" }, badge(s.status)), h("dt", {}, "Recruiter view"), h("dd", { id: "rvRecruiter" }, s.recruiter_view),
+      h("dt", {}, "Candidate sees"), h("dd", { id: "rvCandidate" }, s.candidate_view), h("dt", {}, "Source"), h("dd", {}, c.source), h("dt", {}, "Created"), h("dd", {}, c.created_at)),
+    h("h3", {}, "Scores (0–100)"),
+    h("div", { class: "row" }, h("label", {}, "Screening", scr), h("label", {}, "Interview", intv)),
+    h("h3", {}, "Move candidate"), reason, h("div", { class: "actions", id: "actions" }, btns), candOnly, out,
+    h("h3", {}, "History"),
+    h("ol", { class: "timeline", id: "history" }, s.history.map(x => h("li", {}, h("b", {}, (x.from_status ? x.from_status + " → " : "") + x.to_status), " ",
+      h("span", { class: "muted" }, `by ${x.actor} · ${x.ts}`), x.note ? h("div", {}, x.note) : null))));
+}
+
+// ---- CSV export of the current filtered view (original -> output file)
+const safeCell = v => { let t = v === null || v === undefined ? "" : String(v); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return `"${t.replace(/"/g, '""')}"`; };
+function toCsv(rows) {
+  const cols = ["id", "name", "email", "screening_score", "interview_score", "status", "source", "created_at"];
+  return [cols.join(","), ...rows.map(r => cols.map(c => safeCell(r[c])).join(","))].join("\n");
+}
+async function exportCsv() {
+  let all = [], off = 0, total = 1;
+  while (off < total) { const d = await api("/candidates?" + qs({ status: state.status, q: state.q, limit: 200, offset: off })); all = all.concat(d.items); total = d.total; off += 200; if (!d.items.length) break; }
+  const url = URL.createObjectURL(new Blob([toCsv(all)], { type: "text/csv" }));
+  const a = h("a", { href: url, download: `candidates_${state.status || "ALL"}.csv` }); document.body.append(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+}
+
+let timer;
+$("#q").addEventListener("input", e => { clearTimeout(timer); timer = setTimeout(() => { state.q = e.target.value.trim(); state.offset = 0; refresh(); }, 200); });
+$("#clear").addEventListener("click", () => { $("#q").value = ""; state.q = ""; state.status = ""; state.offset = 0; refresh(); });
+$("#prev").addEventListener("click", () => { state.offset = Math.max(0, state.offset - state.limit); loadList(); });
+$("#next").addEventListener("click", () => { state.offset += state.limit; loadList(); });
+$("#export").addEventListener("click", () => exportCsv().catch(e => { $("#listMsg").replaceChildren(h("div", { class: "msg err" }, "Export failed: " + e.message)); }));
+function showAuth(msg) {
+  const on = !!token; $("#app").hidden = !on; $("#signedOut").hidden = on; $("#signedIn").hidden = !on;
+  $("#authMsg").hidden = !msg; $("#authMsg").textContent = msg || "";
+}
+function signOut(msg) {
+  token = ""; try { sessionStorage.removeItem("rp_token"); } catch (e) {}
+  state.items = []; state.stats = null; state.selected = null; $("#rows").replaceChildren(); $("#chips").replaceChildren(); $("#review").hidden = true;
+  showAuth(msg);
+}
+async function signIn() {
+  const t = $("#token").value.trim(); if (!t) { showAuth("Enter the recruiter token."); return; }
+  token = t;
+  try { await api("/stats"); } catch (e) { token = ""; showAuth(e.status === 403 ? "That token is not a recruiter token." : "Invalid token."); return; }
+  try { sessionStorage.setItem("rp_token", t); } catch (e) {}
+  $("#token").value = ""; showAuth(); refresh();
+}
+$("#signin").addEventListener("click", signIn);
+$("#token").addEventListener("keydown", e => { if (e.key === "Enter") signIn(); });
+$("#signout").addEventListener("click", () => signOut());
+window.dashboard = { state, refresh, toCsv, openReview, signIn, signOut };
+if (token) { showAuth(); refresh(); } else showAuth();
+</script>
+</body>
+</html>

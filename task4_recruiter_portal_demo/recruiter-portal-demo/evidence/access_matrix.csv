@@ -1,0 +1,46 @@
+endpoint,identity,expected,observed,result
+GET /health,anonymous,200,200,PASS
+GET /health,invalid token,200,200,PASS
+GET /health,applicant (own record),200,200,PASS
+GET /health,applicant (other's record),200,200,PASS
+GET /health,recruiter,200,200,PASS
+GET /dashboard (page only),anonymous,200,200,PASS
+GET /dashboard (page only),invalid token,200,200,PASS
+GET /dashboard (page only),applicant (own record),200,200,PASS
+GET /dashboard (page only),applicant (other's record),200,200,PASS
+GET /dashboard (page only),recruiter,200,200,PASS
+POST /candidates (apply),anonymous,201,201,PASS
+POST /candidates (apply),invalid token,401,401,PASS
+POST /candidates (apply),applicant (own record),201,201,PASS
+POST /candidates (apply),applicant (other's record),201,201,PASS
+POST /candidates (apply),recruiter,201,201,PASS
+GET /candidates (list),anonymous,401,401,PASS
+GET /candidates (list),invalid token,401,401,PASS
+GET /candidates (list),applicant (own record),403,403,PASS
+GET /candidates (list),applicant (other's record),403,403,PASS
+GET /candidates (list),recruiter,200,200,PASS
+GET /stats,anonymous,401,401,PASS
+GET /stats,invalid token,401,401,PASS
+GET /stats,applicant (own record),403,403,PASS
+GET /stats,applicant (other's record),403,403,PASS
+GET /stats,recruiter,200,200,PASS
+GET /candidates/{id},anonymous,401,401,PASS
+GET /candidates/{id},invalid token,401,401,PASS
+GET /candidates/{id},applicant (own record),403,403,PASS
+GET /candidates/{id},applicant (other's record),403,403,PASS
+GET /candidates/{id},recruiter,200,200,PASS
+GET /candidates/{id}/status,anonymous,401,401,PASS
+GET /candidates/{id}/status,invalid token,401,401,PASS
+GET /candidates/{id}/status,applicant (own record),200,200,PASS
+GET /candidates/{id}/status,applicant (other's record),403,403,PASS
+GET /candidates/{id}/status,recruiter,200,200,PASS
+PATCH status -> REJECTED,anonymous,401,401,PASS
+PATCH status -> REJECTED,invalid token,401,401,PASS
+PATCH status -> REJECTED,applicant (own record),403,403,PASS
+PATCH status -> REJECTED,applicant (other's record),403,403,PASS
+PATCH status -> REJECTED,recruiter,200,200,PASS
+PATCH status -> WITHDRAWN,anonymous,401,401,PASS
+PATCH status -> WITHDRAWN,invalid token,401,401,PASS
+PATCH status -> WITHDRAWN,applicant (own record),200,200,PASS
+PATCH status -> WITHDRAWN,applicant (other's record),403,403,PASS
+PATCH status -> WITHDRAWN,recruiter,403,403,PASS

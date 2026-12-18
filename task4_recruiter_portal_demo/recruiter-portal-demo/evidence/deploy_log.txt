@@ -1,0 +1,64 @@
+
+=== GATE: pytest (44 automated tests)
+............................................                             [100%]
+
+--- pytest (44 automated tests): PASSED
+
+=== GATE: QA suite (transitions + unauthorized access)
+A transitions 128/128 | B access 45/45 | C security 13/13 | pytest 44 passed, 0 failed
+VERDICT: READY FOR DEMO
+--- QA suite (transitions + unauthorized access): PASSED
+
+=== GATE: UI validation (headless)
+U0a PASS  expected="app hidden, 0 rows, sign-in visible" observed="app hidden, 0 rows, sign-in visible"
+U0b PASS  expected="app hidden, 'Invalid token.'" observed="app hidden, 'Invalid token.'"
+U0c PASS  expected="app hidden, 'That token is not a recruiter token.'" observed="app hidden, 'That token is not a recruiter token.'"
+U0d PASS  expected="app hidden, 0 rows" observed="app hidden, 0 rows"
+U1  PASS  expected="9 rows" observed="9 rows"
+U2  PASS  expected="all 9 chips match" observed="all 9 chips match"
+U3  PASS  expected="2 rows, all SCREENING" observed="2 rows, all SCREENING"
+U4  PASS  expected="≥1 row, all contain term" observed="≥1 row, all contain term"
+U5  PASS  expected="empty message, 0 rows" observed="empty message, 0 rows"
+U6  PASS  expected="name, status, ≥1 history entry" observed="name, status, ≥1 history entry"
+U7  PASS  expected="badge SCREENING, history 2, APPLIED-1, SCREENING+1" observed="badge SCREENING, history 2, APPLIED-1, SCREENING+1"
+U8  PASS  expected="error shown, status APPLIED" observed="error shown, status APPLIED"
+U9  PASS  expected="REJECTED, no further actions" observed="REJECTED, no further actions"
+U10 PASS  expected="error 422 shown, status SCREENING" observed="error 422 shown, status SCREENING"
+U11 PASS  expected="0 <img> elements, name shown as text" observed="0 <img> elements, name shown as text"
+U12 PASS  expected="cell starts with '=, email quoted" observed="cell starts with '=, email quoted"
+--- UI validation (headless): PASSED
+
+=== DEPLOY: starting demo server
+INFO:     Started server process [1296]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:43822 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43832 - "GET /health HTTP/1.1" 200 OK
+PASS  GET /health: expected 200, observed 200
+INFO:     127.0.0.1:43834 - "GET /dashboard HTTP/1.1" 200 OK
+PASS  GET /dashboard: expected 200, observed 200
+INFO:     127.0.0.1:43838 - "GET /candidates HTTP/1.1" 401 Unauthorized
+PASS  GET /candidates without token: expected 401, observed 401
+INFO:     127.0.0.1:43848 - "GET /candidates HTTP/1.1" 200 OK
+PASS  GET /candidates with recruiter token: expected 200, observed 200
+PASS  seeded records present: expected True, observed True
+INFO:     127.0.0.1:43860 - "POST /candidates HTTP/1.1" 201 Created
+PASS  POST /candidates (apply): expected 201, observed 201
+INFO:     127.0.0.1:43866 - "GET /candidates/9/status HTTP/1.1" 200 OK
+PASS  applicant reads own status: expected 200, observed 200
+INFO:     127.0.0.1:43870 - "GET /candidates HTTP/1.1" 403 Forbidden
+PASS  applicant blocked from recruiter list: expected 403, observed 403
+INFO:     127.0.0.1:43876 - "PATCH /candidates/9/status HTTP/1.1" 200 OK
+PASS  recruiter moves APPLIED->SCREENING: expected 200, observed 200
+INFO:     127.0.0.1:43886 - "PATCH /candidates/9/status HTTP/1.1" 409 Conflict
+PASS  illegal jump SCREENING->OFFER: expected 409, observed 409
+--- smoke test: PASSED
+
+DEMO LIVE: http://127.0.0.1:8000/   (docs: /docs)
+RECRUITER TOKEN: (hidden in --no-serve mode)
+
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [1296]

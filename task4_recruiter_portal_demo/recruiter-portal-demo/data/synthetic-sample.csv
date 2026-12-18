@@ -1,0 +1,11 @@
+candidate_id,full_name,email,screening_score,status
+SYN001,Asha Synthetic,asha.syn@example.com,82,APPLIED
+SYN002,Ben Synthetic,ben.syn@example.com,45,APPLIED
+SYN003,Chen Synthetic,chen.syn@example.com,75,SCREENING
+SYN004,Dia Synthetic,dia.syn@example.com,90,SCREENING
+SYN005,Eli Synthetic,eli.syn@example.com,70,SHORTLISTED
+SYN006,Fay Synthetic,fay.syn@example.com,95,INTERVIEW
+SYN007,Gus Synthetic,gus.syn@example.com,30,REJECTED
+SYN008,Hana Synthetic,hana.syn@example.com,,APPLIED
+SYN009,Ivan Synthetic,not-an-email,60,APPLIED
+SYN010,,jo.syn@example.com,66,APPLIED
